@@ -87,7 +87,18 @@ public class MeteoFragment extends Fragment {
             NavHostFragment.findNavController(this).navigate(action);
         });
 
+        viewModel.getAirQuality().observe(getViewLifecycleOwner(), air -> {
+            if (air != null) {
+                binding.textQualiteAir.setText(getString(
+                        R.string.format_qualite_air, air.getAqiLabel()));
+                binding.textPm25.setText(getString(
+                        R.string.format_pm25, air.getPm25()));
+            }
+        });
+
     }
+
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();

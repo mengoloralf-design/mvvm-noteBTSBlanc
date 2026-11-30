@@ -1,5 +1,7 @@
 package com.example.mvvm_note.data.api;
 
+import com.example.mvvm_note.data.model.AirQuality;
+import com.example.mvvm_note.data.model.AirQualityResponse;
 import com.example.mvvm_note.data.model.Forecast;
 import com.example.mvvm_note.data.model.Weather;
 
@@ -26,5 +28,13 @@ public interface OpenWeatherService {
             @Query("appid") String apiKey,
             @Query("units") String units,
             @Query("lang") String lang);
+
+
+    @GET("air_quality")
+    Call<AirQualityResponse> getAirQuality(
+            @Query("lat") double lat,
+            @Query("lon") double lon,
+            @Query("appid") String apiKey
+    );
 }
 

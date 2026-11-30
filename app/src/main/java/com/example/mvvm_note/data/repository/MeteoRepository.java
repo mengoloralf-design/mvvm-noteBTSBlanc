@@ -7,6 +7,8 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.example.mvvm_note.BuildConfig;
 import com.example.mvvm_note.data.api.OpenWeatherService;
+import com.example.mvvm_note.data.model.AirQuality;
+import com.example.mvvm_note.data.model.AirQualityResponse;
 import com.example.mvvm_note.data.model.Forecast;
 import com.example.mvvm_note.data.model.Weather;
 
@@ -106,6 +108,31 @@ public class MeteoRepository {
             public void onFailure(Call<Forecast> call,
                                   Throwable t) {
                 erreur.setValue("Échec réseau : " + t.getMessage());
+            }
+        });
+    }
+
+    private final MutableLiveData<AirQualityResponse> airQuality = new MutableLiveData<>();
+
+    public LiveData<AirQualityResponse> getAirQuality() {
+        return airQuality;
+    }
+
+    public void chargerAirQuality(double lat, double lon) {
+        Call<AirQualityResponse> call = service.getAirQuality(
+                lat, lon, BuildConfig.OWM_API_KEY);
+
+        call.enqueue(new Callback<AirQualityResponse>() {
+            @Override
+            public void onResponse(Call<AirQualityResponse> call, Response<AirQualityResponse> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    airQuality.setValue(response.body()); // <--- airQuality ici
+                }
+            }
+
+            @Override
+            public void onFailure(Call<AirQualityResponse> call, Throwable t) {
+                erreur.setValue("Échec réseau (qualité air) : " + t.getMessage());
             }
         });
     }

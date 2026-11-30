@@ -15,4 +15,7 @@
     <string name="meteo_pas_chargee">Les données météo ne sont pas encore chargées</string>
     <string name="format_temperature">%1$.1f °C</string>
     <string name="format_details">%1$s · humidité %2$d&#160;%%</string>
+
+    <string name="format_qualite_air">Qualité de l\'air : %1$s</string>
+    <string name="format_pm25">PM2,5 : %1$.1f µg/m³</string>
 </resources>
